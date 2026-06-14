@@ -12,10 +12,10 @@ const Home = () => {
       <div className="flex flex-col items-center justify-center h-full relative z-10">
         {/* Center Content */}
         <h1 className="text-7xl mb-8 font-extrabold text-white ">
-          Welcome to TaskTracker
+          Welcome to BICYCLE HUB
         </h1>
         <h4 className="text-3xl mb-8 text-white">
-          Manage your task with us and increase your productivity
+          SELL AND RENT YOUR BICYCLE
         </h4>
         <div className="flex gap-4">
           <button className="bg-blue-500 hover:bg-blue-600 text-white uppercase font-semibold px-10 py-3 rounded-lg">

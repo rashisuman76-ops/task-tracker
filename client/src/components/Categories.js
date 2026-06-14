@@ -2,12 +2,22 @@ import React, { useEffect, useState } from "react";
 import { HiPlusCircle, HiTrash } from "react-icons/hi";
 import Cookies from "js-cookie";
 import axios from "axios";
+
 const Categories = () => {
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const email = Cookies.get("user_email");
+
+  const categoryOptions = [
+    "Assignments",
+    "Classes",
+    "Labs",
+    "Coding",
+    "Projects",
+    "Personal",
+  ];
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -121,26 +131,24 @@ const Categories = () => {
                   <h2 className="text-xl font-bold mb-4">
                     {selectedCategory !== null ? "Update" : "Add"} Category
                   </h2>
-                  <input
-                    type="text"
+                  <select
                     value={
                       selectedCategory !== null
                         ? categories[selectedCategory]
                         : newCategory
                     }
-                    onChange={(e) =>
-                      selectedCategory !== null
-                        ? setCategories((prevCategories) => {
-                            const updatedCategories = [...prevCategories];
-                            updatedCategories[selectedCategory] =
-                              e.target.value;
-                            return updatedCategories;
-                          })
-                        : setNewCategory(e.target.value)
-                    }
+                    onChange={(e) => setNewCategory(e.target.value)}
                     className="border border-gray-300 p-2 mb-4 w-full"
-                    placeholder="Enter category name"
-                  />
+                  >
+                    <option value="" disabled>
+                      Select a category
+                    </option>
+                    {categoryOptions.map((option, index) => (
+                      <option key={index} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
                   <div className="flex justify-end">
                     <button
                       onClick={() => {

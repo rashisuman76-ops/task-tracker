@@ -5,12 +5,12 @@ const todo = require("../models/todo");
 exports.updatetodo = async(req,res) =>{
     try
     {
-        //fetch ids 
-        const {id}=req.params; //parameter se fetch hoga id
+        // -- fetch ids -- 
+        const {id}=req.params; // parameter se fetch hoga id
         const {title,description} =req. body;
 
 
-        //---fetch all todo items from database---.
+        //  ---  fetch all todo items from database  ---.
         const todos = await todo.findBYIdandUpdate(
             {_id:id},
             {title,description,updatedAt: Date.now()},

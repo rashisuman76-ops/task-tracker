@@ -5,10 +5,7 @@ import { HiPlusCircle } from "react-icons/hi";
 import Cookies from "js-cookie";
 
 const Header = () => {
-  let name = "";
-  if (Cookies.get("uer_name")) {
-    name = Cookies.get("user_name");
-  }
+  const userName = Cookies.get("user_name") || "";
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -39,44 +36,46 @@ const Header = () => {
         <HiPlusCircle />
       </button>
       <div className="flex items-center gap-2 mr-2">
-        <div className="relative">
-          <div>
-            <button
-              onClick={handleMenuClick}
-              className="ml-2 bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-neutral-400"
-            >
-              <div className="w-7 h-7 rounded-full object-cover bg-green-700 flex justify-center items-center text-white text-xs font-bold">
-                {Cookies.get("user_name")[0]}
-              </div>
-            </button>
-          </div>
-          {isMenuOpen && (
-            <div className="origin-top-right z-10 absolute right-0 mt-2 w-48 rounded-sm shadow-md p-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
-              <div
-                onClick={() => {
-                  setIsMenuOpen(!isMenuOpen);
-                  navigate("profile");
-                }}
-                className={classNames(
-                  "rounded-sm px-4 py-2 text-gray-700 cursor-pointer"
-                )}
+        {userName && (
+          <div className="relative">
+            <div>
+              <button
+                onClick={handleMenuClick}
+                className="ml-2 bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-neutral-400"
               >
-                Your Profile
-              </div>
-              <div
-                onClick={() => {
-                  setIsMenuOpen(!isMenuOpen);
-                  handleSignOut(); // Call the handleSignOut function
-                }}
-                className={classNames(
-                  "rounded-sm px-4 py-2 text-gray-700 cursor-pointer"
-                )}
-              >
-                Sign out
-              </div>
+                <div className="w-7 h-7 rounded-full object-cover bg-green-700 flex justify-center items-center text-white text-xs font-bold">
+                  {userName[0]}
+                </div>
+              </button>
             </div>
-          )}
-        </div>
+            {isMenuOpen && (
+              <div className="origin-top-right z-10 absolute right-0 mt-2 w-48 rounded-sm shadow-md p-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                <div
+                  onClick={() => {
+                    setIsMenuOpen(!isMenuOpen);
+                    navigate("profile");
+                  }}
+                  className={classNames(
+                    "rounded-sm px-4 py-2 text-gray-700 cursor-pointer"
+                  )}
+                >
+                  Your Profile
+                </div>
+                <div
+                  onClick={() => {
+                    setIsMenuOpen(!isMenuOpen);
+                    handleSignOut();
+                  }}
+                  className={classNames(
+                    "rounded-sm px-4 py-2 text-gray-700 cursor-pointer"
+                  )}
+                >
+                  Sign out
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
